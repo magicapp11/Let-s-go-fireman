@@ -1,0 +1,14 @@
+name: Build Dylib
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Dylib
+        run: |
+          clang -arch arm64 -dynamiclib -fobjc-arc -isysroot $(xcrun --sdk iphoneos --show-sdk-path) -miphoneos-version-min=14.0 -framework Foundation FixGroup.m -o FixGroup.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FixGroup-dylib
+          path: FixGroup.dylib
